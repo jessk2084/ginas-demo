@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Gina's Restaurant — Fall River, MA | Breakfast & Lunch</title>
+<meta name="description" content="Gina's Restaurant, 950 Wilson Rd, Fall River, MA. Breakfast and lunch diner with Portuguese favorites. Breakfast served all open hours. Eat in or take-out. Call (508) 679-4311." />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-2:#f7f2ec;
+    --surface:#ffffff;
+    --surface-2:#faf6f1;
+    --text:#211713;
+    --muted:#5f4f45;
+    --line:#ddd2c6;
+    --line-strong:#b8a48d;
+    --red:#b91c1c;
+    --red-dark:#8f1212;
+    --red-soft:#fef2f2;
+    --gold:#92400e;
+    --footer-bg:#211713;
+    --footer-text:#e8ddd2;
+    --footer-muted:#b8a898;
+    --radius:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171210;
+      --bg-2:#201a17;
+      --surface:#241d1a;
+      --surface-2:#1e1815;
+      --text:#f7efe8;
+      --muted:#cbb8a8;
+      --line:#43352d;
+      --line-strong:#6b5545;
+      --red:#f87171;
+      --red-dark:#fca5a5;
+      --red-soft:#3a1f1f;
+      --gold:#fbbf24;
+      --footer-bg:#0f0c0a;
+      --footer-text:#f0e6da;
+      --footer-muted:#a89888;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  /* Utility bar — classic small-business website top strip */
+  .utility-bar{background:var(--text);color:var(--bg);font-size:13px}
+  @media (prefers-color-scheme: dark){ .utility-bar{background:#000;color:#f7efe8} }
+  .utility-inner{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:7px 0}
+  .utility-inner a{color:inherit;font-weight:700;text-decoration:none}
+  .utility-inner a:hover{text-decoration:underline}
+  .utility-left,.utility-right{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  @media(max-width:640px){ .utility-right{display:none} }
+  /* Header / nav — solid bar, square edges */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:3px solid var(--red)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:44px;height:44px;border-radius:0;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Georgia, "Times New Roman", serif;font-weight:700;font-size:24px;line-height:1;flex:0 0 auto;border:2px solid var(--red-dark)}
+  .brand-text{line-height:1.05}
+  .brand-text strong{font-family:Georgia, "Times New Roman", serif;font-size:21px;letter-spacing:.01em;display:block}
+  .brand-text span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .top-actions{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:0;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:14px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-outline{background:transparent;color:var(--text);border-color:var(--line-strong)}
+  .btn-outline:hover{border-color:var(--red);color:var(--red)}
+  .btn-white{background:#fff;color:#991b1b;border-color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-white{background:#fff;color:#7f1d1d} }
+  .top-nav{display:none;gap:26px;font-weight:600;font-size:15px}
+  .top-nav a{text-decoration:none;color:var(--text);padding:6px 0;border-bottom:2px solid transparent}
+  .top-nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+  @media(min-width:820px){ .top-nav{display:flex} .top-call span{display:inline} }
+  /* Hero — left-aligned homepage banner with sidebar info */
+  .hero{background:var(--bg-2);border-bottom:1px solid var(--line-strong)}
+  .hero-inner{padding:36px 0 32px}
+  .hero-layout{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:860px){ .hero-layout{grid-template-columns:1.45fr .85fr;gap:36px;align-items:start} }
+  .hero-eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:6px}
+  .hero h1{font-family:Georgia, "Times New Roman", serif;font-size:clamp(42px,6vw,68px);line-height:1;margin:16px 0 8px;letter-spacing:-.01em;font-weight:700;overflow-wrap:break-word}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  @media(max-width:640px){
+    .hero h1{font-size:44px;line-height:1.02}
+    .brand-text span{display:none}
+    .brand-text strong{font-size:18px;white-space:nowrap}
+    .topbar .btn{padding:9px 12px;font-size:13px;min-height:40px}
+    .hero-inner{padding:26px 0 24px}
+  }
+  .hero-sign{font-family:Georgia, "Times New Roman", serif;font-size:20px;color:var(--muted);margin:0;font-style:italic}
+  .hero-tag{margin:16px 0 0;max-width:620px;font-size:17px;line-height:1.65;color:var(--text)}
+  .hero-tag strong{color:var(--red)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:0;margin-top:22px}
+  .hero-cta .btn{min-height:50px;padding:12px 22px;font-size:15px}
+  .hero-cta .btn + .btn{margin-left:-1px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border:1px solid var(--line);background:var(--surface)}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;padding:10px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+  .pill:last-child{border-right:0}
+  @media(max-width:640px){ .pill{border-right:0;border-bottom:1px solid var(--line);width:100%} .pill:last-child{border-bottom:0} .hero-meta{flex-direction:column} }
+  .pill b{color:var(--text)}
+  .hero-strip{display:grid;grid-template-columns:1fr;gap:0;text-align:left}
+  @media(min-width:560px) and (max-width:859px){ .hero-strip{grid-template-columns:1fr 1fr} }
+  .info-card{background:var(--surface);border:1px solid var(--line-strong);border-top:4px solid var(--red);border-radius:0;padding:18px 18px 16px}
+  .info-card + .info-card{margin-top:14px}
+  @media(min-width:560px) and (max-width:859px){ .info-card + .info-card{margin-top:0;margin-left:-1px} }
+  @media(min-width:860px){ .info-card + .info-card{margin-top:14px} }
+  .info-card h3{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:8px}
+  .hours-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+  .hours-list li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .hours-list li:last-child{border-bottom:0;padding-bottom:0}
+  .hours-list span{color:var(--muted)}
+  .info-card p{margin:0;color:var(--muted);font-size:15px}
+  .info-card p + p{margin-top:8px}
+  .info-card a{color:var(--red);font-weight:700;text-decoration:none}
+  .info-card a:hover{text-decoration:underline}
+  /* Sections */
+  section{padding:44px 0}
+  .section-head{max-width:760px;border-bottom:2px solid var(--text);padding-bottom:16px;margin-bottom:4px}
+  .section-head.no-rule{border-bottom:0;padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--red);margin:0 0 8px}
+  h2{font-family:Georgia, "Times New Roman", serif;font-size:clamp(30px,4vw,40px);line-height:1.08;margin:0 0 10px}
+  .lead{font-size:17px;color:var(--muted);line-height:1.65;margin:0}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border:1px solid var(--line)}
+  @media(min-width:820px){ .about-grid{grid-template-columns:1.35fr .65fr} }
+  .about-copy{background:var(--surface);border:0;border-radius:0;padding:26px}
+  @media(max-width:819px){ .about-copy{border-bottom:1px solid var(--line)} }
+  .about-copy p{margin:0 0 14px;font-size:16.5px;line-height:1.7}
+  .about-copy p:last-child{margin-bottom:0}
+  .award{background:var(--red);color:#fff;border-radius:0;padding:26px}
+  .award h3{font-family:Georgia, serif;font-size:24px;line-height:1.2;margin:0 0 10px}
+  .award p{margin:0;line-height:1.65;color:#fee2e2;font-size:15.5px}
+  .award .award-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#fecaca;margin-bottom:10px;border-bottom:1px solid #ffffff55;padding-bottom:8px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:0;border:1px solid var(--line);border-top:0}
+  @media(min-width:640px){ .facts{grid-template-columns:repeat(4,1fr)} }
+  .fact{background:var(--surface);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:18px 14px;text-align:left}
+  @media(min-width:640px){ .fact{border-bottom:0} .fact:last-child{border-right:0} }
+  .fact strong{display:block;font-family:Georgia, serif;font-size:17px;line-height:1.2;margin-bottom:4px}
+  .fact span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+  /* Menu */
+  .menu-section{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .menu-controls{position:static;background:var(--surface-2);padding:14px 0 12px;margin-top:20px;border-bottom:2px solid var(--text)}
+  .filter-row{display:flex;gap:0;flex-wrap:wrap}
+  .filter-btn{min-height:42px;padding:9px 18px;border-radius:0;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-weight:700;cursor:pointer;font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin-left:-1px}
+  .filter-btn:first-child{margin-left:0}
+  .filter-btn[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+  .anchor-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .anchor-row a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:7px 11px;border-radius:0;min-height:32px;display:inline-flex;align-items:center}
+  .anchor-row a:hover{color:var(--red);border-color:var(--red)}
+  .menu-note{margin-top:14px;background:#fffbeb;border:1px solid #d9a441;border-left:4px solid #d9a441;color:#7c4a03;border-radius:0;padding:12px 14px;font-size:14.5px;line-height:1.55}
+  @media (prefers-color-scheme: dark){ .menu-note{background:#2a2116;border-color:#785c1a;color:#fde68a} }
+  .menu-group{margin-top:34px;scroll-margin-top:160px}
+  .menu-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--text);padding-bottom:10px;margin-bottom:6px}
+  .menu-group-head h3{font-family:Georgia, serif;font-size:28px;margin:0;line-height:1.1}
+  .menu-group-head p{margin:0;color:var(--muted);font-size:14px;text-align:right;max-width:420px}
+  @media(max-width:640px){ .menu-group-head{flex-direction:column} .menu-group-head p{text-align:left} }
+  .items{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:760px){ .items{grid-template-columns:1fr 1fr;column-gap:36px} }
+  .item{padding:13px 0;border-bottom:1px solid var(--line)}
+  .item-top{display:flex;align-items:baseline;gap:10px}
+  .item-name{font-weight:700;font-size:16px;line-height:1.3}
+  .dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px);min-width:18px}
+  .price{font-weight:800;color:var(--red);white-space:nowrap;font-size:16px}
+  .item-desc{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:95%}
+  /* Compact lists for sides etc */
+  .compact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  @media(min-width:760px){ .compact-grid{grid-template-columns:repeat(3,1fr)} }
+  @media(max-width:480px){ .compact-grid{grid-template-columns:1fr 1fr} }
+  .compact-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .compact-item span:first-child{font-weight:600}
+  .compact-item span:last-child{font-weight:700;color:var(--red);white-space:nowrap}
+  .compact-item.no-price span:last-child{color:var(--muted);font-weight:500;font-size:13px}
+  /* Visit */
+  .visit-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:22px;border:1px solid var(--line)}
+  @media(min-width:820px){ .visit-grid{grid-template-columns:1fr 1fr 1fr} }
+  .visit-card{background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:24px}
+  @media(min-width:820px){ .visit-card{border-bottom:0;border-right:1px solid var(--line)} .visit-card:last-child{border-right:0} }
+  .visit-card:last-child{border-bottom:0}
+  .visit-card h3{margin:0 0 12px;font-family:Georgia, serif;font-size:22px;border-bottom:2px solid var(--red);padding-bottom:8px;display:inline-block}
+  .visit-card p,.visit-card li{color:var(--muted);font-size:15.5px;line-height:1.6}
+  .visit-card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .visit-card ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px}
+  .visit-card ul li:last-child{border:0;padding:0}
+  .big-phone{font-size:22px;font-weight:800;color:var(--red);text-decoration:none;display:inline-block;margin:6px 0}
+  .big-phone:hover{text-decoration:underline}
+  /* Footer — full website footer, dark bar with columns */
+  footer{background:var(--footer-bg);color:var(--footer-text);border-top:4px solid var(--red);padding:36px 0 84px;font-size:14.5px}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:24px;text-align:left}
+  @media(min-width:760px){ .footer-grid{grid-template-columns:1.2fr .8fr 1fr} footer{padding-bottom:36px} }
+  footer strong.brand-foot{color:#fff;font-family:Georgia, serif;font-size:20px;display:block;margin-bottom:6px}
+  footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+  footer p{margin:0 0 8px;color:var(--footer-muted);line-height:1.6}
+  footer a{color:#fff;font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .footer-bottom{margin-top:24px;padding-top:16px;border-top:1px solid #ffffff22;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--footer-muted);font-size:13.5px}
+  /* Mobile call bar — full-width bottom bar, square */
+  .mobile-call{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:0;border-top:2px solid var(--red)}
+  .mobile-call .btn{flex:1;min-height:54px;font-size:15px;border-radius:0}
+  @media(min-width:760px){ .mobile-call{display:none} }
+  .hidden-cat{display:none !important}
+  /* Proof strip */
+  .proof-strip{background:var(--text);color:var(--bg);border-bottom:4px solid var(--red)}
+  @media (prefers-color-scheme: dark){ .proof-strip{background:#000;color:#f7efe8} }
+  .proof-inner{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:760px){ .proof-inner{grid-template-columns:1fr 1fr 1fr} }
+  .proof-item{padding:16px 20px;border-bottom:1px solid #ffffff22;display:flex;gap:14px;align-items:center}
+  @media(min-width:760px){ .proof-item{border-bottom:0;border-right:1px solid #ffffff22} .proof-item:last-child{border-right:0} }
+  .proof-item:last-child{border-bottom:0}
+  .proof-num{font-family:Georgia,serif;font-size:28px;line-height:1;font-weight:700;color:#fff;white-space:nowrap}
+  .proof-item p{margin:0;font-size:14px;line-height:1.45;color:#e8ddd2}
+  .proof-item p strong{color:#fff;display:block;font-size:14.5px}
+  .stars{color:#fbbf24;letter-spacing:2px;font-size:16px;line-height:1}
+  /* House Favorites */
+  .favorites{background:var(--bg);border-top:1px solid var(--line)}
+  .fav-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border:1px solid var(--line-strong)}
+  @media(min-width:700px){ .fav-grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .fav-grid{grid-template-columns:1fr 1fr 1fr} }
+  .fav-card{padding:22px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface);position:relative}
+  .fav-card:nth-child(2n){border-right:0}
+  @media(min-width:980px){ .fav-card{border-right:1px solid var(--line)} .fav-card:nth-child(3n){border-right:0} .fav-card:nth-child(2n){border-right:1px solid var(--line)} .fav-card:nth-child(3n){border-right:0} }
+  .fav-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--red);margin:0 0 8px}
+  .fav-card h3{font-family:Georgia,serif;font-size:21px;line-height:1.15;margin:0 0 8px}
+  .fav-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+  .fav-price{margin-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+  .fav-price span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .fav-price strong{color:var(--red);font-size:18px}
+  /* Character / diner notes */
+  .character-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:22px;border:1px solid var(--line)}
+  @media(min-width:760px){ .character-grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .character-grid{grid-template-columns:repeat(4,1fr)} }
+  .char-item{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+  @media(min-width:980px){ .char-item{border-bottom:0} .char-item:last-child{border-right:0} }
+  .char-item h3{margin:0 0 8px;font-size:16px;line-height:1.3}
+  .char-item p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .char-num{font-family:Georgia,serif;font-size:13px;color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+  /* Community */
+  .community{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .community-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border:1px solid var(--line-strong)}
+  @media(min-width:860px){ .community-grid{grid-template-columns:1.15fr .85fr} }
+  .community-main{background:var(--surface);padding:28px}
+  .community-main p{font-size:16.5px;line-height:1.7;margin:0 0 14px}
+  .community-main p:last-child{margin-bottom:0}
+  .welcome-box{background:var(--red);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center}
+  .welcome-box blockquote{margin:0;font-family:Georgia,serif;font-size:26px;line-height:1.3;font-weight:700}
+  .welcome-box p{margin:12px 0 0;color:#fee2e2;font-size:15px;line-height:1.6}
+  .welcome-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#fecaca;border-bottom:1px solid #ffffff55;padding-bottom:8px;margin-bottom:16px}
+
+  /* ——— Collapsing header + relaxed spacing ——— */
+  :root{ --line:#e6dbcd; --line-strong:#cdbca4; }
+  @media (prefers-color-scheme: dark){
+    :root{ --line:#3d332c; --line-strong:#5d4b3d; }
+  }
+  body{line-height:1.7}
+  /* Sticky wrapper holding the utility strip + header bar */
+  .site-head{position:sticky;top:0;z-index:40}
+  .site-head .topbar{position:static}
+  .utility-bar{max-height:64px;opacity:1;overflow:hidden;transition:max-height .38s ease,opacity .3s ease}
+  .utility-inner{transition:padding .38s ease}
+  .topbar-inner{transition:padding .38s ease}
+  .brand-mark{transition:width .38s ease,height .38s ease,font-size .38s ease}
+  .brand-text strong{transition:font-size .38s ease}
+  .brand-text span{display:block;max-height:22px;opacity:1;overflow:hidden;transition:max-height .3s ease,opacity .25s ease}
+  .top-nav{transition:opacity .25s ease}
+  .top-actions .btn{transition:min-height .38s ease,padding .38s ease,font-size .38s ease}
+  /* Collapsed (slim) state — name + call button only */
+  .site-head.is-collapsed .utility-bar{max-height:0;opacity:0}
+  .site-head.is-collapsed .utility-inner{padding-top:0;padding-bottom:0}
+  .site-head.is-collapsed .topbar-inner{padding:7px 0}
+  .site-head.is-collapsed .brand-mark{width:34px;height:34px;font-size:19px}
+  .site-head.is-collapsed .brand-text strong{font-size:18px}
+  .site-head.is-collapsed .brand-text span{max-height:0;opacity:0}
+  .site-head.is-collapsed .top-nav{display:none}
+  .site-head.is-collapsed .top-actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
+  /* Anchor targets clear the collapsed bar */
+  section[id]{scroll-margin-top:78px}
+  .menu-group{scroll-margin-top:84px}
+  /* Breathing room */
+  section{padding:68px 0}
+  .hero-inner{padding:44px 0 40px}
+  .lead{line-height:1.8}
+  .hero-tag{line-height:1.75}
+  .item{padding:16px 0}
+  .item-desc{line-height:1.7}
+  .info-card{padding:24px 22px 20px}
+  .about-copy{padding:34px}
+  .about-copy p{line-height:1.8}
+  .award{padding:34px}
+  .award p{line-height:1.75}
+  .visit-card{padding:30px}
+  .visit-card p,.visit-card li{line-height:1.7}
+  .fav-card{padding:28px 24px}
+  .fav-card p{line-height:1.7}
+  .char-item{padding:26px}
+  .char-item p{line-height:1.7}
+  .community-main{padding:36px}
+  .community-main p{line-height:1.8}
+  .welcome-box{padding:36px}
+  .proof-item{padding:20px}
+  .fact{padding:22px 16px}
+  .menu-note{line-height:1.7;padding:16px 18px}
+  @media(max-width:640px){ section{padding:52px 0} }
+  /* Smooth anchor scrolling (turned off below for reduced motion) */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .utility-bar,.utility-inner,.topbar-inner,.brand-mark,.brand-text strong,.brand-text span,.top-nav,.top-actions .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="site-head" id="siteHead">
+<div class="utility-bar">
+  <div class="wrap utility-inner">
+    <div class="utility-left"><span>950 Wilson Rd, Fall River, MA 02720</span><span>Breakfast served all open hours</span></div>
+    <div class="utility-right"><span>Mon–Fri 6:30 AM – 2:00 PM</span><a href="tel:+15086794311">(508) 679-4311</a></div>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Gina's Restaurant home">
+      <span class="brand-mark">G</span>
+      <span class="brand-text"><strong>Gina's Restaurant</strong><span>Fall River &bull; Breakfast &amp; Lunch</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#favorites">House Favorites</a>
+      <a href="#community">Our Welcome</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours &amp; Location</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-red top-call" href="tel:+15086794311">Call (508) 679-4311</a>
+    </div>
+  </div>
+</header>
+</div>
+
+<main id="top">
+  <!-- HERO — homepage banner -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-layout">
+        <div>
+          <div class="hero-eyebrow">Fall River, Massachusetts &bull; Breakfast &amp; Lunch</div>
+          <h1>Gina's <em>Restaurant</em></h1>
+          <p class="hero-sign">Gina's Family Restaurant — Eat In or Take-Out</p>
+          <p class="hero-tag">A neighborhood breakfast and lunch diner with a real Portuguese streak — chourico hash, Portuguese steak and eggs, and sweet bread French toast. <strong>Breakfast is served all open hours.</strong></p>
+          <div class="hero-cta">
+            <a class="btn btn-red" href="tel:+15086794311">Call (508) 679-4311</a>
+            <a class="btn btn-outline" href="#menu">See the Full Menu</a>
+          </div>
+          <div class="hero-meta" aria-label="Quick facts">
+            <span class="pill"><b>Breakfast all day</b>&nbsp;— every open hour</span>
+            <span class="pill">Eat in or take-out</span>
+            <span class="pill">Cards accepted</span>
+            <span class="pill">DoorDash &amp; Grubhub</span>
+          </div>
+        </div>
+        <div class="hero-strip">
+          <div class="info-card">
+            <h3>Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday — Friday</span><b>6:30 AM – 2:00 PM</b></li>
+              <li><span>Saturday</span><b>6:30 AM – 1:00 PM</b></li>
+              <li><span>Sunday</span><b>6:30 AM – 1:00 PM</b></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Find Us</h3>
+            <p><b style="color:var(--text)">950 Wilson Rd</b><br>Fall River, MA 02720</p>
+            <p>Own lot plus street parking. It gets busy on weekends — arriving a little early helps.</p>
+            <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Gina%27s+Restaurant+950+Wilson+Rd+Fall+River+MA+02720" target="_blank" rel="noopener">Get directions →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROOF STRIP -->
+  <div class="proof-strip" aria-label="What people say about Gina's">
+    <div class="wrap proof-inner">
+      <div class="proof-item"><span class="proof-num">4.5 ★</span><p><strong>876 Google reviews</strong>Fall River keeps coming back — and keeps rating us 4.5 stars.</p></div>
+      <div class="proof-item"><span class="proof-num">#11</span><p><strong>of 212 restaurants in Fall River</strong>Ranked on TripAdvisor, at 4.5 stars.</p></div>
+      <div class="proof-item"><span class="proof-num" style="font-size:20px;line-height:1.2">Gina's Family<br>Restaurant</span><p><strong>Eat In or Take-Out</strong>That's what the sign says — and that's how we've always done it.</p></div>
+    </div>
+  </div>
+
+  <!-- HOUSE FAVORITES -->
+  <section id="favorites" class="favorites">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">House Favorites</p>
+        <h2>The plates Fall River talks about.</h2>
+        <p class="lead">Not just the most ordered — the ones reviewers single out by name, trip after trip. All from our printed menu, all served with the home fries people call the best around.</p>
+      </div>
+      <div class="fav-grid">
+        <article class="fav-card">
+          <p class="fav-tag">The Signature</p>
+          <h3>Gina's Famous Hash</h3>
+          <p>Choice of chourico or corned beef hash, home fries, two eggs any style, choice of toast. The plate the restaurant is known for.</p>
+          <div class="fav-price"><span>Combo Plate</span><strong>$9.99</strong></div>
+        </article>
+        <article class="fav-card">
+          <p class="fav-tag">Called the Best Around</p>
+          <h3>Home Fries</h3>
+          <p>The side that gets its own reviews — mentioned again and again across Google, Yelp and DoorDash as the best around. Comes with every griddle plate and combo, or on its own.</p>
+          <div class="fav-price"><span>Side Order</span><strong>$2.99</strong></div>
+        </article>
+        <article class="fav-card">
+          <p class="fav-tag">Stuffed &amp; Topped</p>
+          <h3>Mama's Stuffed French Toast</h3>
+          <p>Traditional French toast stuffed with a pineapple cream cheese filling, topped with fresh berries.</p>
+          <div class="fav-price"><span>From the Griddle</span><strong>$9.59</strong></div>
+        </article>
+        <article class="fav-card">
+          <p class="fav-tag">Locally Baked</p>
+          <h3>Sweet Bread French Toast</h3>
+          <p>Three extra thick slices of locally baked Portuguese sweetbread, egg-dipped, grilled golden and dusted with powdered sugar.</p>
+          <div class="fav-price"><span>From the Griddle</span><strong>$8.29</strong></div>
+        </article>
+        <article class="fav-card">
+          <p class="fav-tag">Portuguese Steak &amp; Eggs</p>
+          <h3>Our Marinated Portuguese Steak</h3>
+          <p>Two eggs any style, home fries, choice of toast. House-marinated steak the Fall River way — hearty, savory, and made for breakfast.</p>
+          <div class="fav-price"><span>Combo Plate</span><strong>$10.99</strong></div>
+        </article>
+        <article class="fav-card">
+          <p class="fav-tag">Named for Mary Jo</p>
+          <h3>Mary Joe's Special</h3>
+          <p>Egg cooked your way with ham, hot peppers, and cheese on a Portuguese roll. The breakfast sandwich named for Mary Jo herself.</p>
+          <div class="fav-price"><span>Breakfast Sandwich</span><strong>$5.29</strong></div>
+        </article>
+      </div>
+      <p style="margin-top:16px;color:var(--muted);font-size:14.5px">All griddle items include home fries. See the <a href="#menu" style="color:var(--red);font-weight:700">full menu</a> for everything else.</p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Full Menu</p>
+        <h2>Breakfast &amp; lunch, the Gina's way.</h2>
+        <p class="lead">Everything below is from the house menu. Breakfast is served all open hours — griddle, combos, omelettes and sandwiches included.</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="filter-row" role="group" aria-label="Filter menu">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">Full Menu</button>
+          <button class="filter-btn" data-filter="breakfast" aria-pressed="false">Breakfast</button>
+          <button class="filter-btn" data-filter="lunch" aria-pressed="false">Lunch</button>
+          <button class="filter-btn" data-filter="sides" aria-pressed="false">Sides &amp; Drinks</button>
+        </div>
+        <div class="anchor-row">
+          <a href="#griddle">Griddle</a><a href="#combos">Combos</a><a href="#omelettes">Omelettes</a><a href="#bsandwiches">Breakfast Sandwiches</a><a href="#plates">Homestyle Plates</a><a href="#salads">Soup &amp; Salads</a><a href="#grinders">Grinders</a><a href="#clubs">Clubs</a><a href="#classics">Classics</a>
+        </div>
+      </div>
+
+      <div class="menu-note"><b>Good to know:</b> All griddle items include a side of home fries. Pancake &amp; French toast toppings — bananas, strawberries, blueberries, diced apples, chocolate chips, dried cranberries, or walnuts — add $0.79.</div>
+
+      <!-- GRIDDLE -->
+      <div class="menu-group" id="griddle" data-cat="breakfast">
+        <div class="menu-group-head"><h3>From the Griddle</h3><p>All griddle items include home fries</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">Traditional French Toast</span><span class="dots"></span><span class="price">$6.59</span></div><p class="item-desc">Three slices of bread, egg-dipped, grilled golden and dusted with powdered sugar.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Sweet Bread French Toast</span><span class="dots"></span><span class="price">$8.29</span></div><p class="item-desc">Three extra thick slices of locally baked Portuguese sweetbread, egg-dipped, grilled golden and dusted with powdered sugar.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Mama's Stuffed French Toast</span><span class="dots"></span><span class="price">$9.59</span></div><p class="item-desc">Traditional French toast stuffed with a pineapple cream cheese filling, topped with fresh berries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Original Buttermilk Pancakes</span><span class="dots"></span><span class="price">$7.59</span></div><p class="item-desc">Stacked three high and dusted with powdered sugar.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Gina's Blueberry Pancakes</span><span class="dots"></span><span class="price">$8.59</span></div><p class="item-desc">Three buttermilk pancakes filled with fresh blueberries, grilled golden and dusted with powdered sugar.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Belgian Waffle</span><span class="dots"></span><span class="price">$8.59</span></div><p class="item-desc">Belgian-style waffle dusted with powdered sugar, finished with whipped cream.</p></div>
+        </div>
+      </div>
+
+      <!-- COMBOS -->
+      <div class="menu-group" id="combos" data-cat="breakfast">
+        <div class="menu-group-head"><h3>Gina's Combos</h3><p>Hearty plates with eggs, home fries &amp; toast</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">House Made Marinated Pork Loin</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Two eggs any style, home fries, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Two Eggs</span><span class="dots"></span><span class="price">$7.59</span></div><p class="item-desc">Any style, choice of bacon, sausage links, or ham, home fries, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Our Marinated Portuguese Steak</span><span class="dots"></span><span class="price">$10.99</span></div><p class="item-desc">Two eggs any style, home fries, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Gina's Famous Hash</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Choice of chourico or corned beef hash, home fries, two eggs any style, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chourico and Eggs</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Sliced Portuguese sausage, two eggs any style, home fries, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Dirty Eggs</span><span class="dots"></span><span class="price">$9.79</span></div><p class="item-desc">Two eggs scrambled with chourico, onion, and green pepper, home fries, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Two Slices of French Toast or Pancakes</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Two eggs any style, home fries, choice of bacon, sausage links, or ham, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Three Slices of French Toast or Buttermilk Pancakes</span><span class="dots"></span><span class="price">$11.99</span></div><p class="item-desc">Three eggs any style, home fries, two choices of bacon, sausage links, or ham, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Eggs Benedict</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Two toasted English muffin halves with Canadian bacon, poached egg, hollandaise, home fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Belgium Waffle Combo</span><span class="dots"></span><span class="price">$11.59</span></div><p class="item-desc">Two eggs any style, home fries, choice of bacon, sausage links, or ham, choice of toast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Two Eggs Any Style</span><span class="dots"></span><span class="price">$4.99</span></div><p class="item-desc">Home fries and choice of toast.</p></div>
+        </div>
+      </div>
+
+      <!-- OMELETTES -->
+      <div class="menu-group" id="omelettes" data-cat="breakfast">
+        <div class="menu-group-head"><h3>Omelettes</h3><p>Made to order</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">The Western</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Green pepper, onion, chourico, cheese, ham, tomato.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Southwest Sizzler</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Steak, onion, cheddar cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Hot Mama</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Chicken, salsa, cheddar cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">The Greek</span><span class="dots"></span><span class="price">$9.49</span></div><p class="item-desc">Spinach, tomato, olive, feta cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">The Portuguese</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Chourico, onion, green pepper, hot pepper, cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">The Hash</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Corned beef or chourico hash.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Veggie Omelet</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Onion, green pepper, mushroom, tomato, broccoli, spinach, cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Build Your Own Omelet</span><span class="dots"></span><span class="price">$5.49</span></div><p class="item-desc">Start with eggs and build it your way.</p></div>
+        </div>
+      </div>
+
+      <!-- BREAKFAST SANDWICHES -->
+      <div class="menu-group" id="bsandwiches" data-cat="breakfast">
+        <div class="menu-group-head"><h3>Breakfast Sandwiches</h3><p>On your choice of bread or a Portuguese roll</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">Classic Egg Sandwich</span><span class="dots"></span><span class="price">$4.29</span></div><p class="item-desc">Egg cooked your way with ham, sausage, or bacon and cheese on your choice of bread.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Gina's Steaks and Egg</span><span class="dots"></span><span class="price">$6.49</span></div><p class="item-desc">Marinated Portuguese steak and an egg cooked your way on a Portuguese roll.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Mary Joe's Special</span><span class="dots"></span><span class="price">$5.29</span></div><p class="item-desc">Egg cooked your way with ham, hot peppers, and cheese on a Portuguese roll.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Gina's Chourico &amp; Egg Sandwich</span><span class="dots"></span><span class="price">$6.49</span></div><p class="item-desc">Portuguese sausage, egg, and cheese on a Portuguese roll.</p></div>
+        </div>
+      </div>
+
+      <!-- BREAKFAST SIDES -->
+      <div class="menu-group" data-cat="sides breakfast">
+        <div class="menu-group-head"><h3>On the Side — Breakfast</h3><p>Add to any plate</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Toast</span><span>$0.99</span></div>
+          <div class="compact-item"><span>Home Fries</span><span>$2.99</span></div>
+          <div class="compact-item"><span>Bacon</span><span>$2.99</span></div>
+          <div class="compact-item"><span>Sausage</span><span>$2.99</span></div>
+          <div class="compact-item"><span>Bolo</span><span>$1.99</span></div>
+          <div class="compact-item"><span>Egg</span><span>$0.99</span></div>
+          <div class="compact-item"><span>Steak</span><span>$4.99</span></div>
+          <div class="compact-item"><span>Marinated Pork Loin</span><span>$4.99</span></div>
+          <div class="compact-item"><span>Chourico Hash</span><span>$3.99</span></div>
+          <div class="compact-item"><span>Corn Beef Hash</span><span>$3.99</span></div>
+          <div class="compact-item"><span>One Pancake</span><span>$1.79</span></div>
+          <div class="compact-item"><span>One French Toast</span><span>$1.79</span></div>
+          <div class="compact-item"><span>One Waffle</span><span>$4.59</span></div>
+          <div class="compact-item"><span>Bagel</span><span>$1.79+</span></div>
+          <div class="compact-item"><span>Oatmeal</span><span>$2.79+</span></div>
+          <div class="compact-item no-price"><span>Ham</span><span>ask server</span></div>
+        </div>
+      </div>
+
+      <!-- BEVERAGES -->
+      <div class="menu-group" data-cat="sides breakfast lunch">
+        <div class="menu-group-head"><h3>Beverages</h3><p>Coffee, tea &amp; more</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Coffee</span><span>$2.29</span></div>
+          <div class="compact-item"><span>Tea</span><span>$1.79</span></div>
+          <div class="compact-item"><span>Hot Chocolate</span><span>$1.79</span></div>
+          <div class="compact-item"><span>Chocolate Milk</span><span>$2.79</span></div>
+          <div class="compact-item"><span>Milk</span><span>$1.59+</span></div>
+          <div class="compact-item"><span>Bottled Drinks</span><span>$2.29</span></div>
+          <div class="compact-item"><span>Specialty Bottled Drinks</span><span>$2.79</span></div>
+          <div class="compact-item"><span>Cans</span><span>$1.59</span></div>
+          <div class="compact-item no-price"><span>Juices — apple, cranberry, orange</span><span>ask server</span></div>
+        </div>
+      </div>
+
+      <!-- PLATES -->
+      <div class="menu-group" id="plates" data-cat="lunch">
+        <div class="menu-group-head"><h3>Gina's Homestyle Plates — Lunch</h3><p>Hot plates, diner style</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">Portuguese Steak</span><span class="dots"></span><span class="price">$12.99</span></div><p class="item-desc">Topped with house specialty sauce and a fried egg, served with rice and fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chopped Steak</span><span class="dots"></span><span class="price">$9.59</span></div><p class="item-desc">Gravy, sautéed onions and peppers, mashed potatoes, mixed veggies.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Marinated Pork Loin</span><span class="dots"></span><span class="price">$10.99</span></div><p class="item-desc">House spicy sauce, rice and fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chourico</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Sliced mild Portuguese sausage with fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chicken Wings</span><span class="dots"></span><span class="price">$10.99</span></div><p class="item-desc">Seasoned and battered, with fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chicken Tender</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Battered chicken tenderloins with fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chicken Breast</span><span class="dots"></span><span class="price">$10.49</span></div><p class="item-desc">Grilled, house spicy sauce, rice and fries.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Meat Loaf</span><span class="dots"></span><span class="price">$10.49</span></div><p class="item-desc">Gravy, mashed potatoes, mixed veggies.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Roast Turkey</span><span class="dots"></span><span class="price">$12.99</span></div><p class="item-desc">Gravy, mashed potatoes, stuffing, cranberry sauce, mixed veggies.</p></div>
+        </div>
+      </div>
+
+      <!-- SOUP & SALADS -->
+      <div class="menu-group" id="salads" data-cat="lunch">
+        <div class="menu-group-head"><h3>Soup &amp; Salads</h3><p>Fresh and light</p></div>
+        <div class="items">
+          <div class="item"><div class="item-top"><span class="item-name">Soup of the Day</span><span class="dots"></span><span class="price">$3.99+</span></div><p class="item-desc">Ask your server what's on today.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">House Salad</span><span class="dots"></span><span class="price">$5.99</span></div><p class="item-desc">Chopped romaine, tomato, cucumber, onion, green pepper, croutons.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Chef Salad</span><span class="dots"></span><span class="price">$7.49</span></div><p class="item-desc">House salad plus ham, turkey, cheese.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Tuna Salad Plate</span><span class="dots"></span><span class="price">$7.99</span></div><p class="item-desc">House salad topped with tuna salad.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Grilled Chicken Salad</span><span class="dots"></span><span class="price">$8.49</span></div><p class="item-desc">House salad topped with grilled chicken breast.</p></div>
+          <div class="item"><div class="item-top"><span class="item-name">Side Salad</span><span class="dots"></span><span class="price">$4.49</span></div><p class="item-desc">A smaller house salad on the side.</p></div>
+        </div>
+      </div>
+
+      <!-- GRINDERS -->
+      <div class="menu-group" id="grinders" data-cat="lunch">
+        <div class="menu-group-head"><h3>Grinders</h3><p>Hearty sandwiches</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Chicken Salad</span><span>$5.99+</span></div>
+          <div class="compact-item"><span>Steak and Cheese</span><span>$6.99+</span></div>
+          <div class="compact-item"><span>Cheeseburger</span><span>$5.99+</span></div>
+          <div class="compact-item"><span>Gina's Special — chourico, onion, pepper, cheese</span><span>$7.49+</span></div>
+          <div class="compact-item no-price"><span>Tuna</span><span></span></div>
+          <div class="compact-item no-price"><span>Ham and Cheese</span><span></span></div>
+          <div class="compact-item no-price"><span>BLT</span><span></span></div>
+          <div class="compact-item no-price"><span>Veggie</span><span></span></div>
+          <div class="compact-item no-price"><span>Chourico and Chips</span><span></span></div>
+        </div>
+      </div>
+
+      <!-- CLUBS -->
+      <div class="menu-group" id="clubs" data-cat="lunch">
+        <div class="menu-group-head"><h3>Club Sandwiches</h3><p>Triple-decker classics</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Ham Cheese</span><span>$8.49</span></div>
+          <div class="compact-item"><span>Turkey</span><span>$9.49</span></div>
+          <div class="compact-item"><span>Tuna</span><span>$8.99</span></div>
+          <div class="compact-item"><span>B.L.T</span><span>$8.49</span></div>
+          <div class="compact-item"><span>Cheeseburger</span><span>$9.49</span></div>
+          <div class="compact-item"><span>Chicken Breast</span><span>$9.49</span></div>
+        </div>
+      </div>
+
+      <!-- CLASSICS -->
+      <div class="menu-group" id="classics" data-cat="lunch">
+        <div class="menu-group-head"><h3>The Classics</h3><p>Whole wheat, white, or rye &bull; Pressed panini or wrap +$0.99 &bull; Add fries $1.90 &bull; Add cheese +$0.99</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Steak</span><span>$6.59</span></div>
+          <div class="compact-item"><span>BLT</span><span>$4.99</span></div>
+          <div class="compact-item"><span>Tuna</span><span>$5.99</span></div>
+          <div class="compact-item"><span>Cacoila</span><span>$5.99</span></div>
+          <div class="compact-item"><span>Hot Dog</span><span>$1.99</span></div>
+          <div class="compact-item"><span>Chicken Salad</span><span>$5.99</span></div>
+          <div class="compact-item"><span>Roasted Turkey</span><span>$5.99</span></div>
+          <div class="compact-item"><span>Grilled Cheese</span><span>$3.29</span></div>
+          <div class="compact-item"><span>Hamburger</span><span>$4.29</span></div>
+          <div class="compact-item"><span>Chicken Breast</span><span>$6.59</span></div>
+          <div class="compact-item"><span>Cheeseburger</span><span>$4.99</span></div>
+          <div class="compact-item"><span>Bacon Cheeseburger</span><span>$6.79</span></div>
+        </div>
+      </div>
+
+      <!-- LUNCH SIDES -->
+      <div class="menu-group" data-cat="sides lunch">
+        <div class="menu-group-head"><h3>Sides — Lunch</h3><p>On the side</p></div>
+        <div class="compact-grid">
+          <div class="compact-item"><span>Fries</span><span>$2.49+</span></div>
+          <div class="compact-item"><span>Spicy Fries</span><span>$2.99+</span></div>
+          <div class="compact-item"><span>Onion Rings</span><span>$2.99+</span></div>
+          <div class="compact-item"><span>Chips</span><span>$0.99</span></div>
+          <div class="compact-item"><span>Rice</span><span>$2.59</span></div>
+        </div>
+        <p style="margin-top:22px;text-align:center"><a class="btn btn-red" href="tel:+15086794311" style="min-height:50px">Call to Order — (508) 679-4311</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Visit Us</p>
+        <h2>Hours, location &amp; ordering.</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Mon — Fri</span><b>6:30 AM – 2:00 PM</b></li>
+            <li><span>Saturday</span><b>6:30 AM – 1:00 PM</b></li>
+            <li><span>Sunday</span><b>6:30 AM – 1:00 PM</b></li>
+          </ul>
+          <p style="margin-top:12px">Breakfast is served all open hours. Kitchen is breakfast &amp; lunch only — we close early afternoon daily.</p>
+        </div>
+        <div class="visit-card">
+          <h3>Location</h3>
+          <p><b style="color:var(--text);font-size:17px">Gina's Restaurant</b><br>950 Wilson Rd<br>Fall River, MA 02720</p>
+          <p>Own parking lot plus street parking. The lot is tight at peak and weekend hours — come a few minutes early if you can.</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Gina%27s+Restaurant+950+Wilson+Rd+Fall+River+MA+02720" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;text-decoration:none">Open in Maps →</a></p>
+        </div>
+        <div class="visit-card">
+          <h3>Order &amp; Contact</h3>
+          <p>For take-out, call ahead:</p>
+          <a class="big-phone" href="tel:+15086794311">(508) 679-4311</a>
+          <p>Eat in or take-out. Cards accepted. Delivery available through DoorDash and Grubhub. No reservations needed.</p>
+          <p>Phone is the way to reach us — no public email is listed for the restaurant.</p>
+          <p style="margin-top:10px"><a class="btn btn-outline" href="tel:+15086794311" style="width:100%">Tap to Call</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">About Gina's</p>
+        <h2>Small diner, big portions, familiar faces.</h2>
+        <p class="lead">Counter seats, table service, and the kind of cooking Fall River regulars plan their mornings around.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Gina's is a breakfast and lunch diner on Wilson Road serving classic American diner fare with a strong Fall River Portuguese streak. That means chourico in the hash and the omelettes, marinated Portuguese steak with eggs, cacoila on the lunch board, bolo and Portuguese sweet bread, and coffee milk country all around you.</p>
+          <p>The dishes people come back for are the home fries — talked about all over town — Gina's Famous Hash with your choice of chourico or corned beef, Mama's Stuffed French Toast, and the sweet bread French toast made with locally baked Portuguese sweetbread. Portions are generous and prices are fair, the way a neighborhood diner should be.</p>
+          <p>Come in for a sit-down breakfast, grab a counter seat, or call ahead for take-out. No reservations — just walk in. Wheelchair accessible, with highchairs for little ones. Delivery is available through DoorDash and Grubhub if you can't make it in.</p>
+        </div>
+        <div class="award">
+          <div class="award-label">Fall River Icon Award — January 2026</div>
+          <h3>A place where every family is welcome.</h3>
+          <p>In January 2026, Mary Jo Martin — the familiar face behind Gina's — received the Fall River Icon Award at the restaurant, with a citation from the Massachusetts State House. The honor recognized the way she stood up for a family with an autistic child and made clear that children of all abilities are always welcome here. It's the spirit regulars know well: personal, warm, and looking out for neighbors.</p>
+        </div>
+      </div>
+      <div class="facts" aria-label="At a glance">
+        <div class="fact"><strong>Breakfast All Hours</strong><span>Served from open to close, every day</span></div>
+        <div class="fact"><strong>Eat In or Take-Out</strong><span>Counter &amp; table service, no reservations</span></div>
+        <div class="fact"><strong>Cards Accepted</strong><span>Plus delivery on DoorDash &amp; Grubhub</span></div>
+        <div class="fact"><strong>Portuguese Favorites</strong><span>Chourico, cacoila, steak &amp; sweet bread</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / MARY JO -->
+  <section id="community" class="community">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Our Neighborhood</p>
+        <h2>Run by Mary Jo. Built on welcome.</h2>
+        <p class="lead">Gina's is a family restaurant in the truest sense — small, personal, and looking out for the people who walk through the door.</p>
+      </div>
+      <div class="community-grid">
+        <div class="community-main">
+          <p><strong>Mary Jo Martin</strong> is the familiar face behind Gina's — the person regulars know, and the name behind Mary Joe's Special on the breakfast sandwich menu.</p>
+          <p>In <strong>January 2026</strong>, Mary Jo received the <strong>Fall River Icon Award</strong> right here at the restaurant, presented with a citation from the Massachusetts State House. The honor recognized the way she stood up for a family with an autistic child and made clear, in front of everyone, that their family belonged here.</p>
+          <p>That wasn't a one-day moment. It's how the place runs every morning — counter seats and tables full of neighbors, staff who remember the regulars, and a room where families can settle in and be themselves.</p>
+        </div>
+        <div class="welcome-box">
+          <div class="welcome-label">The House Welcome</div>
+          <blockquote>"Every child is welcome here."</blockquote>
+          <p>Every child, with any kind of disability, is always welcome at Gina's. No exceptions, no fuss — just a table, a good breakfast, and people glad you came.</p>
+          <p style="font-size:13.5px;opacity:.9">Fall River Icon Award — January 2026 &bull; Massachusetts State House Citation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINER CHARACTER NOTES -->
+  <section id="character" style="padding-top:0">
+    <div class="wrap">
+      <div class="character-grid" aria-label="What makes Gina's different">
+        <div class="char-item"><span class="char-num">The Counter</span><h3>Grab a counter seat</h3><p>Table service if you want it, counter seating if you like to be in the middle of it. Coffee poured, orders called, regulars in their usual spots.</p></div>
+        <div class="char-item"><span class="char-num">The Regulars</span><h3>They remember you</h3><p>Friendly, personal service is the thing people mention most. Come in a few times and the staff will know your order — and your name.</p></div>
+        <div class="char-item"><span class="char-num">The Portions</span><h3>Big plates, fair prices</h3><p>Generous portions at neighborhood prices. That's the deal here, and it's why the dining room fills up on weekend mornings.</p></div>
+        <div class="char-item"><span class="char-num">The Seasons</span><h3>Watch for specials</h3><p>Seasonal favorites come and go through the year — like pumpkin pancakes returning in the fall. Check in to see what's on.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong class="brand-foot">Gina's Restaurant</strong>
+        <p>Neighborhood breakfast and lunch diner in Fall River with Portuguese favorites. Breakfast served all open hours.</p>
+        <p><a href="#menu">View the menu</a> &nbsp;&bull;&nbsp; <a href="#about">About us</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon – Fri: 6:30 AM – 2:00 PM<br>Saturday: 6:30 AM – 1:00 PM<br>Sunday: 6:30 AM – 1:00 PM</p>
+      </div>
+      <div>
+        <h4>Visit &amp; Contact</h4>
+        <p>950 Wilson Rd<br>Fall River, MA 02720</p>
+        <p><a href="tel:+15086794311">(508) 679-4311</a><br><span style="color:var(--footer-muted)">Call for take-out. No public email listed.</span></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Gina%27s+Restaurant+950+Wilson+Rd+Fall+River+MA+02720" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>Gina's Restaurant &bull; Fall River, MA</span><span>Breakfast &amp; lunch &bull; Eat in or take-out</span></div>
+  </div>
+</footer>
+
+<div class="mobile-call" aria-label="Quick actions">
+  <a class="btn btn-red" href="tel:+15086794311">Call (508) 679-4311</a>
+  <a class="btn btn-white" href="#menu" style="border-top:1px solid var(--line-strong);color:var(--text);background:var(--surface)">Menu</a>
+</div>
+
+<script>
+  (function(){
+    var buttons = document.querySelectorAll('.filter-btn');
+    var groups = document.querySelectorAll('.menu-group');
+    function apply(filter){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===filter ? 'true':'false'); });
+      groups.forEach(function(g){
+        if(filter==='all'){ g.classList.remove('hidden-cat'); return; }
+        var cats = (g.getAttribute('data-cat')||'').split(/\s+/);
+        if(cats.indexOf(filter)!==-1){ g.classList.remove('hidden-cat'); } else { g.classList.add('hidden-cat'); }
+      });
+    }
+    buttons.forEach(function(b){
+      b.addEventListener('click', function(){ apply(b.getAttribute('data-filter')); document.getElementById('menu').scrollIntoView({behavior:'smooth', block:'start'}); });
+    });
+  })();
+</script>
+<script>
+  (function(){
+    /* Collapsing header: full at the top, slim bar once scrolling */
+    var head = document.getElementById('siteHead');
+    if(head){
+      var ticking = false;
+      function onScroll(){
+        var y = window.scrollY || window.pageYOffset || 0;
+        if(y > 60){ head.classList.add('is-collapsed'); }
+        else if(y < 24){ head.classList.remove('is-collapsed'); }
+        ticking = false;
+      }
+      window.addEventListener('scroll', function(){
+        if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+      }, {passive:true});
+      onScroll();
+    }
+  })();
+</script>
+</body>
+</html>
