@@ -213,6 +213,12 @@
   .anchor-row a:hover{color:var(--red);border-color:var(--red)}
   .menu-note{margin-top:14px;background:#fffbeb;border:1px solid #d9a441;border-left:4px solid #d9a441;color:#7c4a03;border-radius:0;padding:12px 14px;font-size:14.5px;line-height:1.55}
   @media (prefers-color-scheme: dark){ .menu-note{background:#2a2116;border-color:#785c1a;color:#fde68a} }
+  .menu-preview{margin-top:34px;background:var(--surface);border:1px solid var(--line-strong);border-top:4px solid var(--red);padding:26px}
+  .menu-preview h3{font-family:Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 10px}
+  .menu-preview p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65;max-width:720px}
+  .menu-preview-list{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:15px;font-weight:600}
+  @media(min-width:760px){ .menu-preview-list{grid-template-columns:repeat(3,1fr)} }
+  .menu-preview-list li{border-bottom:1px solid var(--line);padding-bottom:8px}
   .menu-group{margin-top:34px;scroll-margin-top:160px}
   .menu-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--text);padding-bottom:10px;margin-bottom:6px}
   .menu-group-head h3{font-family:Georgia, serif;font-size:28px;margin:0;line-height:1.1}
@@ -506,19 +512,7 @@
       <div class="section-head">
         <p class="kicker">Full Menu</p>
         <h2>Breakfast &amp; lunch, the Gina's way.</h2>
-        <p class="lead">Everything below is from the house menu. Breakfast is served all open hours — griddle, combos, omelettes and sandwiches included.</p>
-      </div>
-
-      <div class="menu-controls">
-        <div class="filter-row" role="group" aria-label="Filter menu">
-          <button class="filter-btn" data-filter="all" aria-pressed="true">Full Menu</button>
-          <button class="filter-btn" data-filter="breakfast" aria-pressed="false">Breakfast</button>
-          <button class="filter-btn" data-filter="lunch" aria-pressed="false">Lunch</button>
-          <button class="filter-btn" data-filter="sides" aria-pressed="false">Sides &amp; Drinks</button>
-        </div>
-        <div class="anchor-row">
-          <a href="#griddle">Griddle</a><a href="#combos">Combos</a><a href="#omelettes">Omelettes</a><a href="#bsandwiches">Breakfast Sandwiches</a><a href="#plates">Homestyle Plates</a><a href="#salads">Soup &amp; Salads</a><a href="#grinders">Grinders</a><a href="#clubs">Clubs</a><a href="#classics">Classics</a>
-        </div>
+        <p class="lead">Breakfast is served all open hours. Here is a sample of the house menu — from the griddle and Gina's combos, two of the sections regulars order from most.</p>
       </div>
 
       <div class="menu-note"><b>Good to know:</b> All griddle items include a side of home fries. Pancake &amp; French toast toppings — bananas, strawberries, blueberries, diced apples, chocolate chips, dried cranberries, or walnuts — add $0.79.</div>
@@ -554,160 +548,25 @@
         </div>
       </div>
 
-      <!-- OMELETTES -->
-      <div class="menu-group" id="omelettes" data-cat="breakfast">
-        <div class="menu-group-head"><h3>Omelettes</h3><p>Made to order</p></div>
-        <div class="items">
-          <div class="item"><div class="item-top"><span class="item-name">The Western</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Green pepper, onion, chourico, cheese, ham, tomato.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Southwest Sizzler</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Steak, onion, cheddar cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Hot Mama</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Chicken, salsa, cheddar cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">The Greek</span><span class="dots"></span><span class="price">$9.49</span></div><p class="item-desc">Spinach, tomato, olive, feta cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">The Portuguese</span><span class="dots"></span><span class="price">$9.99</span></div><p class="item-desc">Chourico, onion, green pepper, hot pepper, cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">The Hash</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Corned beef or chourico hash.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Veggie Omelet</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Onion, green pepper, mushroom, tomato, broccoli, spinach, cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Build Your Own Omelet</span><span class="dots"></span><span class="price">$5.49</span></div><p class="item-desc">Start with eggs and build it your way.</p></div>
-        </div>
+      <!-- FULL MENU PREVIEW PANEL -->
+      <div class="menu-preview">
+        <h3>The full menu goes on your finished site</h3>
+        <p>This demo shows a sample. The complete menu — Omelettes, Breakfast Sandwiches, Sides, Beverages, Homestyle Plates, Soup &amp; Salads, Grinders, Clubs, Classics and lunch sides — is built into the full site.</p>
+        <ul class="menu-preview-list">
+          <li>Omelettes</li>
+          <li>Breakfast Sandwiches</li>
+          <li>Breakfast Sides</li>
+          <li>Beverages</li>
+          <li>Homestyle Plates</li>
+          <li>Soup &amp; Salads</li>
+          <li>Grinders</li>
+          <li>Club Sandwiches</li>
+          <li>The Classics</li>
+          <li>Lunch Sides</li>
+        </ul>
       </div>
 
-      <!-- BREAKFAST SANDWICHES -->
-      <div class="menu-group" id="bsandwiches" data-cat="breakfast">
-        <div class="menu-group-head"><h3>Breakfast Sandwiches</h3><p>On your choice of bread or a Portuguese roll</p></div>
-        <div class="items">
-          <div class="item"><div class="item-top"><span class="item-name">Classic Egg Sandwich</span><span class="dots"></span><span class="price">$4.29</span></div><p class="item-desc">Egg cooked your way with ham, sausage, or bacon and cheese on your choice of bread.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Gina's Steaks and Egg</span><span class="dots"></span><span class="price">$6.49</span></div><p class="item-desc">Marinated Portuguese steak and an egg cooked your way on a Portuguese roll.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Mary Joe's Special</span><span class="dots"></span><span class="price">$5.29</span></div><p class="item-desc">Egg cooked your way with ham, hot peppers, and cheese on a Portuguese roll.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Gina's Chourico &amp; Egg Sandwich</span><span class="dots"></span><span class="price">$6.49</span></div><p class="item-desc">Portuguese sausage, egg, and cheese on a Portuguese roll.</p></div>
-        </div>
-      </div>
-
-      <!-- BREAKFAST SIDES -->
-      <div class="menu-group" data-cat="sides breakfast">
-        <div class="menu-group-head"><h3>On the Side — Breakfast</h3><p>Add to any plate</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Toast</span><span>$0.99</span></div>
-          <div class="compact-item"><span>Home Fries</span><span>$2.99</span></div>
-          <div class="compact-item"><span>Bacon</span><span>$2.99</span></div>
-          <div class="compact-item"><span>Sausage</span><span>$2.99</span></div>
-          <div class="compact-item"><span>Bolo</span><span>$1.99</span></div>
-          <div class="compact-item"><span>Egg</span><span>$0.99</span></div>
-          <div class="compact-item"><span>Steak</span><span>$4.99</span></div>
-          <div class="compact-item"><span>Marinated Pork Loin</span><span>$4.99</span></div>
-          <div class="compact-item"><span>Chourico Hash</span><span>$3.99</span></div>
-          <div class="compact-item"><span>Corn Beef Hash</span><span>$3.99</span></div>
-          <div class="compact-item"><span>One Pancake</span><span>$1.79</span></div>
-          <div class="compact-item"><span>One French Toast</span><span>$1.79</span></div>
-          <div class="compact-item"><span>One Waffle</span><span>$4.59</span></div>
-          <div class="compact-item"><span>Bagel</span><span>$1.79+</span></div>
-          <div class="compact-item"><span>Oatmeal</span><span>$2.79+</span></div>
-          <div class="compact-item no-price"><span>Ham</span><span>ask server</span></div>
-        </div>
-      </div>
-
-      <!-- BEVERAGES -->
-      <div class="menu-group" data-cat="sides breakfast lunch">
-        <div class="menu-group-head"><h3>Beverages</h3><p>Coffee, tea &amp; more</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Coffee</span><span>$2.29</span></div>
-          <div class="compact-item"><span>Tea</span><span>$1.79</span></div>
-          <div class="compact-item"><span>Hot Chocolate</span><span>$1.79</span></div>
-          <div class="compact-item"><span>Chocolate Milk</span><span>$2.79</span></div>
-          <div class="compact-item"><span>Milk</span><span>$1.59+</span></div>
-          <div class="compact-item"><span>Bottled Drinks</span><span>$2.29</span></div>
-          <div class="compact-item"><span>Specialty Bottled Drinks</span><span>$2.79</span></div>
-          <div class="compact-item"><span>Cans</span><span>$1.59</span></div>
-          <div class="compact-item no-price"><span>Juices — apple, cranberry, orange</span><span>ask server</span></div>
-        </div>
-      </div>
-
-      <!-- PLATES -->
-      <div class="menu-group" id="plates" data-cat="lunch">
-        <div class="menu-group-head"><h3>Gina's Homestyle Plates — Lunch</h3><p>Hot plates, diner style</p></div>
-        <div class="items">
-          <div class="item"><div class="item-top"><span class="item-name">Portuguese Steak</span><span class="dots"></span><span class="price">$12.99</span></div><p class="item-desc">Topped with house specialty sauce and a fried egg, served with rice and fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chopped Steak</span><span class="dots"></span><span class="price">$9.59</span></div><p class="item-desc">Gravy, sautéed onions and peppers, mashed potatoes, mixed veggies.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Marinated Pork Loin</span><span class="dots"></span><span class="price">$10.99</span></div><p class="item-desc">House spicy sauce, rice and fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chourico</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Sliced mild Portuguese sausage with fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chicken Wings</span><span class="dots"></span><span class="price">$10.99</span></div><p class="item-desc">Seasoned and battered, with fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chicken Tender</span><span class="dots"></span><span class="price">$8.99</span></div><p class="item-desc">Battered chicken tenderloins with fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chicken Breast</span><span class="dots"></span><span class="price">$10.49</span></div><p class="item-desc">Grilled, house spicy sauce, rice and fries.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Meat Loaf</span><span class="dots"></span><span class="price">$10.49</span></div><p class="item-desc">Gravy, mashed potatoes, mixed veggies.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Roast Turkey</span><span class="dots"></span><span class="price">$12.99</span></div><p class="item-desc">Gravy, mashed potatoes, stuffing, cranberry sauce, mixed veggies.</p></div>
-        </div>
-      </div>
-
-      <!-- SOUP & SALADS -->
-      <div class="menu-group" id="salads" data-cat="lunch">
-        <div class="menu-group-head"><h3>Soup &amp; Salads</h3><p>Fresh and light</p></div>
-        <div class="items">
-          <div class="item"><div class="item-top"><span class="item-name">Soup of the Day</span><span class="dots"></span><span class="price">$3.99+</span></div><p class="item-desc">Ask your server what's on today.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">House Salad</span><span class="dots"></span><span class="price">$5.99</span></div><p class="item-desc">Chopped romaine, tomato, cucumber, onion, green pepper, croutons.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Chef Salad</span><span class="dots"></span><span class="price">$7.49</span></div><p class="item-desc">House salad plus ham, turkey, cheese.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Tuna Salad Plate</span><span class="dots"></span><span class="price">$7.99</span></div><p class="item-desc">House salad topped with tuna salad.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Grilled Chicken Salad</span><span class="dots"></span><span class="price">$8.49</span></div><p class="item-desc">House salad topped with grilled chicken breast.</p></div>
-          <div class="item"><div class="item-top"><span class="item-name">Side Salad</span><span class="dots"></span><span class="price">$4.49</span></div><p class="item-desc">A smaller house salad on the side.</p></div>
-        </div>
-      </div>
-
-      <!-- GRINDERS -->
-      <div class="menu-group" id="grinders" data-cat="lunch">
-        <div class="menu-group-head"><h3>Grinders</h3><p>Hearty sandwiches</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Chicken Salad</span><span>$5.99+</span></div>
-          <div class="compact-item"><span>Steak and Cheese</span><span>$6.99+</span></div>
-          <div class="compact-item"><span>Cheeseburger</span><span>$5.99+</span></div>
-          <div class="compact-item"><span>Gina's Special — chourico, onion, pepper, cheese</span><span>$7.49+</span></div>
-          <div class="compact-item no-price"><span>Tuna</span><span></span></div>
-          <div class="compact-item no-price"><span>Ham and Cheese</span><span></span></div>
-          <div class="compact-item no-price"><span>BLT</span><span></span></div>
-          <div class="compact-item no-price"><span>Veggie</span><span></span></div>
-          <div class="compact-item no-price"><span>Chourico and Chips</span><span></span></div>
-        </div>
-      </div>
-
-      <!-- CLUBS -->
-      <div class="menu-group" id="clubs" data-cat="lunch">
-        <div class="menu-group-head"><h3>Club Sandwiches</h3><p>Triple-decker classics</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Ham Cheese</span><span>$8.49</span></div>
-          <div class="compact-item"><span>Turkey</span><span>$9.49</span></div>
-          <div class="compact-item"><span>Tuna</span><span>$8.99</span></div>
-          <div class="compact-item"><span>B.L.T</span><span>$8.49</span></div>
-          <div class="compact-item"><span>Cheeseburger</span><span>$9.49</span></div>
-          <div class="compact-item"><span>Chicken Breast</span><span>$9.49</span></div>
-        </div>
-      </div>
-
-      <!-- CLASSICS -->
-      <div class="menu-group" id="classics" data-cat="lunch">
-        <div class="menu-group-head"><h3>The Classics</h3><p>Whole wheat, white, or rye &bull; Pressed panini or wrap +$0.99 &bull; Add fries $1.90 &bull; Add cheese +$0.99</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Steak</span><span>$6.59</span></div>
-          <div class="compact-item"><span>BLT</span><span>$4.99</span></div>
-          <div class="compact-item"><span>Tuna</span><span>$5.99</span></div>
-          <div class="compact-item"><span>Cacoila</span><span>$5.99</span></div>
-          <div class="compact-item"><span>Hot Dog</span><span>$1.99</span></div>
-          <div class="compact-item"><span>Chicken Salad</span><span>$5.99</span></div>
-          <div class="compact-item"><span>Roasted Turkey</span><span>$5.99</span></div>
-          <div class="compact-item"><span>Grilled Cheese</span><span>$3.29</span></div>
-          <div class="compact-item"><span>Hamburger</span><span>$4.29</span></div>
-          <div class="compact-item"><span>Chicken Breast</span><span>$6.59</span></div>
-          <div class="compact-item"><span>Cheeseburger</span><span>$4.99</span></div>
-          <div class="compact-item"><span>Bacon Cheeseburger</span><span>$6.79</span></div>
-        </div>
-      </div>
-
-      <!-- LUNCH SIDES -->
-      <div class="menu-group" data-cat="sides lunch">
-        <div class="menu-group-head"><h3>Sides — Lunch</h3><p>On the side</p></div>
-        <div class="compact-grid">
-          <div class="compact-item"><span>Fries</span><span>$2.49+</span></div>
-          <div class="compact-item"><span>Spicy Fries</span><span>$2.99+</span></div>
-          <div class="compact-item"><span>Onion Rings</span><span>$2.99+</span></div>
-          <div class="compact-item"><span>Chips</span><span>$0.99</span></div>
-          <div class="compact-item"><span>Rice</span><span>$2.59</span></div>
-        </div>
-        <p style="margin-top:22px;text-align:center"><a class="btn btn-red" href="tel:+15086794311" style="min-height:50px">Call to Order — (508) 679-4311</a></p>
-      </div>
+      <p style="margin-top:22px;text-align:center"><a class="btn btn-red" href="tel:+15086794311" style="min-height:50px">Call to Order — (508) 679-4311</a></p>
 
     </div>
   </section>
@@ -841,23 +700,6 @@
   <a class="btn btn-white" href="#menu" style="border-top:1px solid var(--line-strong);color:var(--text);background:var(--surface)">Menu</a>
 </div>
 
-<script>
-  (function(){
-    var buttons = document.querySelectorAll('.filter-btn');
-    var groups = document.querySelectorAll('.menu-group');
-    function apply(filter){
-      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===filter ? 'true':'false'); });
-      groups.forEach(function(g){
-        if(filter==='all'){ g.classList.remove('hidden-cat'); return; }
-        var cats = (g.getAttribute('data-cat')||'').split(/\s+/);
-        if(cats.indexOf(filter)!==-1){ g.classList.remove('hidden-cat'); } else { g.classList.add('hidden-cat'); }
-      });
-    }
-    buttons.forEach(function(b){
-      b.addEventListener('click', function(){ apply(b.getAttribute('data-filter')); document.getElementById('menu').scrollIntoView({behavior:'smooth', block:'start'}); });
-    });
-  })();
-</script>
 <script>
   (function(){
     /* Collapsing header: full at the top, slim bar once scrolling */
